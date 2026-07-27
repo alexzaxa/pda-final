@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Restaurant PDA Login</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="brand-panel">
+      <img src="/static/assets/brand/more-than-kiosk-logo.webp" alt="More Than a Kiosk">
+      <span>LOCAL RESTAURANT SYSTEM</span>
+      <h1>Restaurant PDA</h1>
+      <p>Παραγγελιοληψία τραπεζιών σε πραγματικό χρόνο, χωρίς σύνδεση στο internet.</p>
+    </section>
+    <section class="login-card">
+      <h2>Σύνδεση</h2>
+      <p class="muted">Επίλεξε προφίλ και πληκτρολόγησε τον κωδικό.</p>
+      <form id="loginForm" class="form-stack">
+        <label>Χρήστης
+          <select id="username">
+            {% for login_user in login_users %}
+            <option value="{{ login_user.username }}">{{ login_user.display_name }}{% if login_user.role == 'admin' %} — {{ login_user.username }} (Admin){% elif login_user.role == 'register' %} — {{ login_user.username }} (Register){% endif %}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Κωδικός
+          <input id="password" type="password" inputmode="text" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        </label>
+        <button class="primary xl">Σύνδεση</button>
+        <p id="loginError" class="error-text"></p><p class="security-login-note">Protected by login-attempt limits and automatic session expiry.</p>
+      </form>
+      <div class="demo-accounts"><small>For security, passwords are not displayed on the login screen. Contact the administrator if you need access.</small></div>
+    </section>
+  </main>
+  <script src="/static/js/common.js?v=1.9.8"></script>
+  <script>
+    const reason=new URLSearchParams(location.search).get('reason');if(reason==='idle')loginError.textContent='Αποσυνδεθήκατε αυτόματα λόγω αδράνειας.';if(reason==='restore')loginError.textContent='Η επαναφορά ολοκληρώθηκε. Συνδεθείτε ξανά.';
+    document.getElementById('loginForm').onsubmit=async event=>{
+      event.preventDefault();
+      try{
+        const data=await api('/api/auth/login',{method:'POST',body:JSON.stringify({username:username.value,password:password.value})});
+        location.href=data.role==='admin'?'/admin':data.role==='register'?'/register':'/waiter';
+      }catch(error){loginError.textContent=error.message}
+    };
+  </script>
+</body>
+</html>

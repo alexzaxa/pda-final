@@ -1,0 +1,254 @@
+2026-07-20 22:01:52,553 INFO user=1 action=login entity=user:1 details=ip=192.168.1.119
+2026-07-20 22:03:42,052 INFO user=None action=automatic_integrity_check entity=system:None details={"ok": true, "quick_check": "ok", "foreign_key_errors": 0, "duration_ms": 2}
+2026-07-20 22:03:42,107 INFO user=None action=create_backup entity=system:None details=restaurant-pda-20260720-220342-064-automatic.zip; reason=automatic; bytes=40828
+2026-07-20 22:03:52,651 INFO user=1 action=logout entity=user:1 details=ip=192.168.1.119
+2026-07-20 22:07:01,488 INFO request_id=5b8794957d81ebb3 method=POST path=/api/auth/heartbeat status=401 duration_ms=3 ip=192.168.1.119
+2026-07-20 22:07:05,202 INFO user=2 action=login entity=user:2 details=ip=192.168.1.119
+2026-07-20 22:07:19,787 INFO user=2 action=login entity=user:2 details=ip=192.168.1.119
+2026-07-20 22:11:26,560 INFO user=1 action=login_failed entity=user:1 details=username=admin; ip=192.168.1.119
+2026-07-20 22:11:26,569 INFO request_id=75434d1f79fa13a2 method=POST path=/api/auth/login status=401 duration_ms=95 ip=192.168.1.119
+2026-07-20 22:11:31,006 INFO user=1 action=login entity=user:1 details=ip=192.168.1.119
+2026-07-22 16:44:11,532 INFO user=3 action=login entity=user:3 details=ip=testclient
+2026-07-22 16:44:11,789 INFO user=4 action=login entity=user:4 details=ip=testclient
+2026-07-22 16:44:12,046 INFO user=9 action=login entity=user:9 details=ip=testclient
+2026-07-22 16:44:12,301 INFO user=2 action=login entity=user:2 details=ip=testclient
+2026-07-22 16:44:12,551 INFO user=1 action=login entity=user:1 details=ip=testclient
+2026-07-22 16:44:12,633 INFO user=3 action=open_table entity=table:5 details=guests=2; order=1
+2026-07-22 16:44:12,650 INFO user=3 action=add_item entity=order:1 details=item=1; product=Espresso; qty=3
+2026-07-22 16:44:12,689 INFO user=3 action=submit_order entity=order:1 details=items=1
+2026-07-22 16:44:12,768 INFO request_id=3f83a24ebe682eba method=POST path=/api/tables/5/close-without-payment status=403 duration_ms=7 ip=testclient
+2026-07-22 16:44:12,776 INFO request_id=8d7f8ac80e3c1560 method=POST path=/api/tables/5/close-without-payment status=403 duration_ms=6 ip=testclient
+2026-07-22 16:44:12,782 INFO request_id=94db5b2c76ac9e0d method=POST path=/api/tables/5/close-without-payment status=422 duration_ms=5 ip=testclient
+2026-07-22 16:44:12,792 INFO user=2 action=close_without_payment entity=table:5 details=account=MANOS; table=Τραπέζι 5; date_time=2026-07-22T13:44:12+00:00; action=Close table without payment; status=Closed without payment; order=1
+2026-07-22 16:44:12,863 INFO user=1 action=open_table entity=table:2 details=guests=2; order=2
+2026-07-22 16:44:12,915 INFO user=1 action=close_without_payment entity=table:2 details=account=Administrator; table=Τραπέζι 2; date_time=2026-07-22T13:44:12+00:00; action=Close table without payment; status=Closed without payment; order=2
+2026-07-22 16:44:18,164 INFO user=3 action=login entity=user:3 details=ip=testclient
+2026-07-22 16:44:18,426 INFO user=9 action=login entity=user:9 details=ip=testclient
+2026-07-22 16:44:18,466 INFO user=3 action=favorite_product entity=product:1 details=
+2026-07-22 16:44:18,500 INFO user=3 action=open_table entity=table:1 details=guests=3; order=1
+2026-07-22 16:44:18,509 INFO request_id=5b68110965e9565b method=POST path=/api/orders/1/items status=422 duration_ms=2 ip=testclient
+2026-07-22 16:44:18,519 INFO user=3 action=add_item entity=order:1 details=item=1; product=Espresso; qty=2
+2026-07-22 16:44:18,548 INFO user=3 action=submit_order entity=order:1 details=items=1
+2026-07-22 16:44:18,583 INFO user=3 action=repeat_last_round entity=order:1 details=created=1; skipped=0
+2026-07-22 16:44:18,638 INFO user=3 action=submit_order entity=order:1 details=items=1
+2026-07-22 16:44:18,677 INFO user=9 action=register_start_all entity=order:1 details=items=2
+2026-07-22 16:44:18,704 INFO user=9 action=item_status entity=order:1 details=item=1; status=ready; reason=
+2026-07-22 16:44:21,949 INFO user=3 action=login entity=user:3 details=ip=testclient
+2026-07-22 16:44:21,986 INFO user=3 action=open_table entity=table:1 details=guests=1; order=1
+2026-07-22 16:44:22,002 INFO request_id=b4e78e0b2c6fe2d0 method=POST path=/api/orders/1/items status=422 duration_ms=10 ip=testclient
+2026-07-22 16:44:22,011 INFO user=3 action=add_item entity=order:1 details=item=1; product=Espresso; qty=1
+2026-07-22 16:44:22,028 INFO user=3 action=add_item entity=order:1 details=item=2; product=Espresso; qty=1
+2026-07-22 16:44:22,045 INFO user=3 action=add_item entity=order:1 details=item=3; product=Espresso; qty=1
+2026-07-22 16:44:29,349 INFO user=3 action=login entity=user:3 details=ip=testclient
+2026-07-22 16:44:29,607 INFO user=1 action=login entity=user:1 details=ip=testclient
+2026-07-22 16:44:29,858 INFO user=9 action=login entity=user:9 details=ip=testclient
+2026-07-22 16:44:29,905 INFO request_id=16036ab7eb8d1215 method=GET path=/api/bootstrap status=403 duration_ms=7 ip=testclient
+2026-07-22 16:44:30,020 INFO user=3 action=open_table entity=table:1 details=guests=3; order=1
+2026-07-22 16:44:30,038 INFO request_id=4253b200bf43d2ee method=DELETE path=/api/admin/users/3 status=409 duration_ms=10 ip=testclient
+2026-07-22 16:44:30,049 INFO user=3 action=add_item entity=order:1 details=item=1; product=Espresso; qty=2
+2026-07-22 16:44:30,096 INFO user=3 action=submit_order entity=order:1 details=items=1
+2026-07-22 16:44:30,134 INFO user=1 action=item_status entity=order:1 details=item=1; status=preparing; reason=
+2026-07-22 16:44:30,168 INFO user=9 action=item_status entity=order:1 details=item=1; status=ready; reason=
+2026-07-22 16:44:30,185 INFO user=3 action=add_item entity=order:1 details=item=2; product=Espresso; qty=1
+2026-07-22 16:44:30,216 INFO user=3 action=submit_order entity=order:1 details=items=1
+2026-07-22 16:44:30,253 INFO user=3 action=split_bill entity=order:1 details=mode=equal; parts=2
+2026-07-22 16:44:30,289 INFO user=3 action=request_bill entity=table:1 details=order=1
+2026-07-22 16:44:30,339 INFO request_id=5646edca7a819650 method=POST path=/api/tables/1/pay-close status=422 duration_ms=9 ip=testclient
+2026-07-22 16:44:30,348 INFO user=3 action=pay_close entity=order:1 details=method=mixed; total=750; tip=200; change=500
+2026-07-22 16:44:30,621 INFO user=3 action=manager_approval_failed entity=user:1 details=
+2026-07-22 16:44:30,623 INFO request_id=2dc4f80684a91e35 method=POST path=/api/tables/1/reopen status=403 duration_ms=247 ip=testclient
+2026-07-22 16:44:30,854 INFO user=3 action=reopen_order entity=order:1 details=table=1; reason=payment correction; approved_by=1
+2026-07-22 16:44:30,893 INFO user=3 action=pay_close entity=order:1 details=method=card; total=750; tip=0; change=0
+2026-07-22 16:44:30,910 INFO user=3 action=issue_receipt entity=order:1 details=MTK-20260722-000001
+2026-07-22 16:44:30,967 INFO user=1 action=export_orders_excel entity=system:None details=orders=1
+2026-07-22 16:44:30,986 INFO user=1 action=export_support_logs entity=system:None details=txt diagnostic export
+2026-07-22 16:44:31,198 INFO user=1 action=delete_user entity=user:8 details=username=waiter6; display_name=Μαριος; role=waiter; reason=staff profile cleanup
+2026-07-22 16:44:31,315 INFO user=1 action=integrity_check entity=system:None details={"ok": true, "quick_check": "ok", "foreign_key_errors": 0, "duration_ms": 3}
+2026-07-22 16:44:31,361 INFO user=1 action=create_backup entity=system:None details=restaurant-pda-20260722-164431-330-manual.zip; reason=manual; bytes=14948
+2026-07-22 16:44:31,381 INFO user=1 action=view_system_health entity=system:None details=
+2026-07-22 16:44:31,641 INFO user=1 action=create_backup entity=system:None details=restaurant-pda-20260722-164431-611-pre-restore.zip; reason=pre-restore; bytes=15161
+2026-07-22 16:44:33,688 INFO user=1 action=restore_backup entity=system:None details=restored=restaurant-pda-20260722-164431-330-manual.zip; safety=restaurant-pda-20260722-164431-611-pre-restore.zip
+2026-07-22 16:44:33,694 INFO request_id=ec482b1c711a8469 method=POST path=/api/admin/system/restore status=200 duration_ms=2305 ip=testclient
+2026-07-22 16:44:33,696 INFO request_id=e65a2e9f687a8fab method=GET path=/api/admin/overview status=401 duration_ms=0 ip=testclient
+2026-07-22 16:44:33,940 INFO user=1 action=login entity=user:1 details=ip=testclient
+2026-07-22 16:44:35,998 INFO user=None action=login_failed entity=user:None details=username=nobody; ip=testclient
+2026-07-22 16:44:36,003 INFO request_id=58a363a2107eef83 method=POST path=/api/auth/login status=401 duration_ms=25 ip=testclient
+2026-07-22 16:44:36,027 INFO user=None action=login_failed entity=user:None details=username=nobody; ip=testclient
+2026-07-22 16:44:36,032 INFO request_id=70aef42493259b0b method=POST path=/api/auth/login status=401 duration_ms=27 ip=testclient
+2026-07-22 16:44:36,057 INFO user=None action=login_failed entity=user:None details=username=nobody; ip=testclient
+2026-07-22 16:44:36,063 INFO request_id=24a67d72c6365e88 method=POST path=/api/auth/login status=401 duration_ms=28 ip=testclient
+2026-07-22 16:44:36,086 INFO user=None action=login_failed entity=user:None details=username=nobody; ip=testclient
+2026-07-22 16:44:36,092 INFO request_id=0fb42dda43ae7991 method=POST path=/api/auth/login status=401 duration_ms=27 ip=testclient
+2026-07-22 16:44:36,120 INFO user=None action=login_failed entity=user:None details=username=nobody; ip=testclient
+2026-07-22 16:44:36,125 INFO request_id=46db2ccb8edc2916 method=POST path=/api/auth/login status=401 duration_ms=31 ip=testclient
+2026-07-22 16:44:36,136 INFO request_id=10e5cf61d2a24087 method=POST path=/api/auth/login status=429 duration_ms=8 ip=testclient
+2026-07-22 16:44:41,550 INFO user=3 action=login entity=user:3 details=ip=testclient
+2026-07-22 16:44:41,826 INFO user=9 action=login entity=user:9 details=ip=testclient
+2026-07-22 16:44:41,868 INFO user=3 action=open_table entity=table:1 details=guests=3; order=1
+2026-07-22 16:44:41,884 INFO user=3 action=add_item entity=order:1 details=item=1; product=Espresso; qty=2
+2026-07-22 16:44:41,902 INFO user=3 action=add_item entity=order:1 details=item=2; product=Double Espresso; qty=1
+2026-07-22 16:44:41,919 INFO user=3 action=add_item entity=order:1 details=item=3; product=Cappuccino; qty=1
+2026-07-22 16:44:41,952 INFO user=3 action=submit_order entity=order:1 details=items=3
+2026-07-22 16:44:41,986 INFO user=9 action=register_start_all entity=order:1 details=items=3
+2026-07-22 16:44:42,017 INFO user=3 action=item_payment entity=order:1 details=payment=1; method=cash; amount=550; items=2; closed=False
+2026-07-22 16:44:42,102 INFO request_id=a65f6f80d6f3d872 method=POST path=/api/orders/1/item-payments status=409 duration_ms=11 ip=testclient
+2026-07-22 16:44:42,126 INFO user=9 action=item_payment entity=order:1 details=payment=2; method=card; amount=500; items=2; closed=True
+2026-07-22 16:44:42,404 INFO user=9 action=void_item_payment entity=order:1 details=payment=2; reason=wrong payment method; approved_by=1
+2026-07-22 16:44:47,777 INFO user=1 action=login entity=user:1 details=ip=testclient
+2026-07-22 16:44:48,030 INFO user=3 action=login entity=user:3 details=ip=testclient
+2026-07-22 16:44:48,058 INFO user=1 action=select_printer entity=system:None details=printer=Test Thermal 80mm
+2026-07-22 16:44:48,078 INFO user=1 action=test_printer entity=system:None details=printer=Test Thermal 80mm
+2026-07-22 16:44:48,092 INFO request_id=266f662c9afdb3ce method=POST path=/api/admin/printer status=422 duration_ms=6 ip=testclient
+2026-07-22 16:44:48,103 INFO user=1 action=download_printer_test_pdf entity=system:None details=valid PDF preview
+2026-07-22 16:44:48,139 INFO user=3 action=open_table entity=table:1 details=guests=1; order=1
+2026-07-22 16:44:48,155 INFO user=3 action=add_item entity=order:1 details=item=1; product=Espresso; qty=2
+2026-07-22 16:44:48,183 INFO user=3 action=submit_order entity=order:1 details=items=1
+2026-07-22 16:44:48,196 INFO user=None action=order_ticket_printed entity=order:1 details=printer=Test Thermal 80mm; items=1
+2026-07-22 16:44:48,263 INFO user=3 action=item_payment entity=order:1 details=payment=1; method=card; amount=250; items=1; closed=False
+2026-07-22 16:44:48,428 INFO user=1 action=select_printer entity=system:None details=printer=disabled
+2026-07-22 16:44:53,623 INFO user=3 action=login entity=user:3 details=ip=testclient
+2026-07-22 16:44:53,880 INFO user=1 action=login entity=user:1 details=ip=testclient
+2026-07-22 16:44:53,917 INFO user=3 action=open_table entity=table:1 details=guests=1; order=1
+2026-07-22 16:44:53,934 INFO user=3 action=add_item entity=order:1 details=item=1; product=Espresso; qty=1
+2026-07-22 16:44:53,974 INFO request_id=db1cdd83d63df0d4 method=POST path=/api/tables/1/pay-close status=409 duration_ms=11 ip=testclient
+2026-07-22 16:44:53,996 INFO request_id=55c4f0b8e447d18a method=POST path=/api/orders/1/split status=409 duration_ms=9 ip=testclient
+2026-07-22 16:44:54,007 INFO user=3 action=remove_item entity=order:1 details=item=1; reason=; approved_by=3
+2026-07-22 16:44:54,023 INFO user=3 action=add_item entity=order:1 details=item=2; product=Espresso; qty=3
+2026-07-22 16:44:54,052 INFO user=3 action=submit_order entity=order:1 details=items=1
+2026-07-22 16:44:54,092 INFO user=3 action=item_payment entity=order:1 details=payment=1; method=card; amount=500; items=1; closed=False
+2026-07-22 16:44:54,120 INFO request_id=9867cd80cf4197e0 method=PATCH path=/api/order-items/2 status=409 duration_ms=9 ip=testclient
+2026-07-22 16:44:54,131 INFO request_id=3d0471592ba53b51 method=POST path=/api/order-items/2/status status=409 duration_ms=9 ip=testclient
+2026-07-22 16:44:54,143 INFO request_id=bcbd9bfb21ec1f6d method=POST path=/api/orders/1/discount status=409 duration_ms=10 ip=testclient
+2026-07-22 16:44:54,154 INFO request_id=bd5bb8f98accaef0 method=POST path=/api/orders/1/split status=409 duration_ms=10 ip=testclient
+2026-07-22 16:44:54,165 INFO request_id=05000d476a6746c4 method=POST path=/api/order-items/2/status status=409 duration_ms=10 ip=testclient
+2026-07-22 16:44:54,229 INFO request_id=ac8b09d18a08c247 method=PATCH path=/api/admin/users/1 status=409 duration_ms=10 ip=testclient
+2026-07-22 16:44:54,259 INFO user=None action=login_failed entity=user:None details=username=ghost; ip=testclient
+2026-07-22 16:44:54,267 INFO request_id=fd4feeffd81d3986 method=POST path=/api/auth/login status=401 duration_ms=32 ip=testclient
+2026-07-22 16:44:54,330 INFO user=1 action=create_backup entity=system:None details=restaurant-pda-20260722-164454-273-unsafe-name.zip; reason=../../unsafe name; bytes=13963
+2026-07-22 16:45:20,415 INFO request_id=87a4099dd57d7b6d method=GET path=/api/health status=404 duration_ms=0 ip=127.0.0.1
+2026-07-22 16:58:52,766 INFO user=None action=automatic_integrity_check entity=system:None details={"ok": true, "quick_check": "ok", "foreign_key_errors": 0, "duration_ms": 2}
+2026-07-22 16:58:52,810 INFO user=None action=create_backup entity=system:None details=restaurant-pda-20260722-165852-775-automatic.zip; reason=automatic; bytes=40838
+2026-07-22 16:59:02,979 INFO request_id=f781b03be9469ed8 method=GET path=/favicon.ico status=404 duration_ms=1 ip=192.168.1.119
+2026-07-22 16:59:10,624 INFO user=13 action=login entity=user:13 details=ip=192.168.1.119
+2026-07-22 16:59:16,393 INFO user=13 action=open_table entity=table:1 details=guests=2; order=1
+2026-07-22 16:59:19,731 INFO user=13 action=add_item entity=order:1 details=item=1; product=Espresso; qty=1
+2026-07-22 16:59:21,658 INFO user=13 action=add_item entity=order:1 details=item=2; product=Espresso; qty=1
+2026-07-22 17:36:10,466 INFO user=13 action=login entity=user:13 details=ip=192.168.1.119
+2026-07-22 17:36:45,031 INFO user=13 action=logout entity=user:13 details=ip=192.168.1.119
+2026-07-22 17:36:54,665 INFO user=12 action=login_failed entity=user:12 details=username=register; ip=192.168.1.119
+2026-07-22 17:36:54,671 INFO request_id=1824789e8c91e91a method=POST path=/api/auth/login status=401 duration_ms=97 ip=192.168.1.119
+2026-07-22 17:37:01,390 INFO user=12 action=login_failed entity=user:12 details=username=register; ip=192.168.1.119
+2026-07-22 17:37:01,396 INFO request_id=183fff40b1a06d6b method=POST path=/api/auth/login status=401 duration_ms=84 ip=192.168.1.119
+2026-07-22 17:37:03,925 INFO user=2 action=login entity=user:2 details=ip=192.168.1.119
+2026-07-22 17:37:10,576 INFO user=12 action=login_failed entity=user:12 details=username=register; ip=192.168.1.119
+2026-07-22 17:37:10,580 INFO request_id=33460ddb255564dd method=POST path=/api/auth/login status=401 duration_ms=85 ip=192.168.1.119
+2026-07-22 17:37:16,048 INFO user=12 action=login entity=user:12 details=ip=192.168.1.119
+2026-07-22 17:37:17,096 INFO user=3 action=login entity=user:3 details=ip=testclient
+2026-07-22 17:37:17,313 INFO user=9 action=login entity=user:9 details=ip=testclient
+2026-07-22 17:37:17,547 INFO user=2 action=login entity=user:2 details=ip=testclient
+2026-07-22 17:37:17,784 INFO user=1 action=login entity=user:1 details=ip=testclient
+2026-07-22 17:37:17,840 INFO user=3 action=open_table entity=table:5 details=guests=2; order=1
+2026-07-22 17:37:17,852 INFO user=3 action=add_item entity=order:1 details=item=1; product=Espresso; qty=3
+2026-07-22 17:37:17,864 INFO user=3 action=add_item entity=order:1 details=item=2; product=Double Espresso; qty=1
+2026-07-22 17:37:17,887 INFO user=3 action=submit_order entity=order:1 details=items=2
+2026-07-22 17:37:17,920 INFO request_id=861eebcb43c88755 method=POST path=/api/manos/orders/1/remove-items status=403 duration_ms=5 ip=testclient
+2026-07-22 17:37:17,925 INFO request_id=f279b50f9b3d82e6 method=POST path=/api/manos/orders/1/remove-items status=403 duration_ms=4 ip=testclient
+2026-07-22 17:37:17,929 INFO request_id=1500f4a40e771813 method=POST path=/api/manos/orders/1/remove-items status=403 duration_ms=4 ip=testclient
+2026-07-22 17:37:17,934 INFO request_id=eb8ddff393d07dae method=POST path=/api/manos/orders/1/remove-items status=422 duration_ms=4 ip=testclient
+2026-07-22 17:37:17,941 INFO user=2 action=manos_remove_items entity=order:1 details=account=MANOS; table=Τραπέζι 5; date_time=2026-07-22T14:37:17+00:00; action=Remove selected products; products=3x Espresso; reason=Customer cancellation; status=Products removed
+2026-07-22 17:37:17,994 INFO request_id=6597e7a901ee58c7 method=DELETE path=/api/order-items/2 status=403 duration_ms=7 ip=testclient
+2026-07-22 17:37:17,996 INFO request_id=ea8c97216587cbe5 method=POST path=/api/tables/5/close-without-payment status=404 duration_ms=1 ip=testclient
+2026-07-22 17:37:24,165 INFO user=3 action=login entity=user:3 details=ip=testclient
+2026-07-22 17:37:24,380 INFO user=9 action=login entity=user:9 details=ip=testclient
+2026-07-22 17:37:24,606 INFO user=1 action=login entity=user:1 details=ip=testclient
+2026-07-22 17:37:24,650 INFO request_id=58a605d8021abae0 method=POST path=/api/tables/28/open status=403 duration_ms=6 ip=testclient
+2026-07-22 17:37:24,657 INFO user=3 action=open_table entity=table:28 details=guests=1; order=1
+2026-07-22 17:37:24,671 INFO user=3 action=add_item entity=order:1 details=item=1; product=Espresso; qty=2
+2026-07-22 17:37:24,713 INFO request_id=6a0aa11363663dde method=POST path=/api/tables/28/move status=409 duration_ms=9 ip=testclient
+2026-07-22 17:37:24,722 INFO user=3 action=submit_order entity=order:1 details=items=1
+2026-07-22 17:37:24,769 INFO request_id=eec9bf8fcbdadb70 method=POST path=/api/tables/28/close-complimentary status=409 duration_ms=6 ip=testclient
+2026-07-22 17:37:24,776 INFO user=9 action=register_start_all entity=order:1 details=items=1
+2026-07-22 17:37:24,795 INFO user=9 action=item_status entity=order:1 details=item=1; status=ready; reason=
+2026-07-22 17:37:24,814 INFO user=9 action=item_status entity=order:1 details=item=1; status=completed; reason=
+2026-07-22 17:37:24,838 INFO request_id=84ed5594f7d730c5 method=POST path=/api/tables/28/close-complimentary status=403 duration_ms=4 ip=testclient
+2026-07-22 17:37:24,843 INFO request_id=e391b81d27899379 method=POST path=/api/tables/28/close-complimentary status=403 duration_ms=3 ip=testclient
+2026-07-22 17:37:24,849 INFO user=3 action=close_complimentary_table entity=order:1 details=table=MANOS; total=0; status=Complimentary closed
+2026-07-22 17:37:25,243 INFO request_id=d492b6a6f85e11fc method=GET path=/favicon.ico status=404 duration_ms=0 ip=192.168.1.119
+2026-07-22 17:44:24,921 INFO user=3 action=login entity=user:3 details=ip=testclient
+2026-07-22 17:44:25,160 INFO user=9 action=login entity=user:9 details=ip=testclient
+2026-07-22 17:44:25,386 INFO user=2 action=login entity=user:2 details=ip=testclient
+2026-07-22 17:44:25,612 INFO user=1 action=login entity=user:1 details=ip=testclient
+2026-07-22 17:44:25,722 INFO user=3 action=open_table entity=table:5 details=guests=2; order=1
+2026-07-22 17:44:25,738 INFO user=3 action=add_item entity=order:1 details=item=1; product=Espresso; qty=3
+2026-07-22 17:44:25,752 INFO user=3 action=add_item entity=order:1 details=item=2; product=Double Espresso; qty=1
+2026-07-22 17:44:25,782 INFO user=3 action=submit_order entity=order:1 details=items=2
+2026-07-22 17:44:25,823 INFO request_id=ce606357c972b584 method=POST path=/api/manos/orders/1/remove-items status=403 duration_ms=7 ip=testclient
+2026-07-22 17:44:25,829 INFO request_id=47268a5fbebb3234 method=POST path=/api/manos/orders/1/remove-items status=403 duration_ms=5 ip=testclient
+2026-07-22 17:44:25,836 INFO request_id=352f93010cb9d84d method=POST path=/api/manos/orders/1/remove-items status=403 duration_ms=6 ip=testclient
+2026-07-22 17:44:25,841 INFO request_id=f94c502b6b14862e method=POST path=/api/manos/orders/1/remove-items status=422 duration_ms=4 ip=testclient
+2026-07-22 17:44:25,848 INFO user=2 action=manos_remove_items entity=order:1 details=account=MANOS; table=Τραπέζι 5; date_time=2026-07-22T14:44:25+00:00; action=Remove selected products; products=3x Espresso; reason=Customer cancellation; status=Products removed
+2026-07-22 17:44:25,902 INFO request_id=0e5181f12c424947 method=DELETE path=/api/order-items/2 status=403 duration_ms=7 ip=testclient
+2026-07-22 17:44:25,903 INFO request_id=b293e1bd9f592303 method=POST path=/api/tables/5/close-without-payment status=404 duration_ms=0 ip=testclient
+2026-07-24 18:39:05,853 INFO user=None action=automatic_integrity_check entity=system:None details={"ok": true, "quick_check": "ok", "foreign_key_errors": 0, "duration_ms": 3}
+2026-07-24 18:39:05,922 INFO user=None action=create_backup entity=system:None details=restaurant-pda-20260724-183905-872-automatic.zip; reason=automatic; bytes=41059
+2026-07-25 15:09:35,925 INFO user=None action=automatic_integrity_check entity=system:None details={"ok": true, "quick_check": "ok", "foreign_key_errors": 0, "duration_ms": 20}
+2026-07-25 15:09:36,022 INFO user=None action=create_backup entity=system:None details=restaurant-pda-20260725-150935-958-automatic.zip; reason=automatic; bytes=41024
+2026-07-26 04:59:31,862 INFO user=None action=automatic_integrity_check entity=system:None details={"ok": true, "quick_check": "ok", "foreign_key_errors": 0, "duration_ms": 7}
+2026-07-26 04:59:31,983 INFO user=None action=create_backup entity=system:None details=restaurant-pda-20260726-045931-887-automatic.zip; reason=automatic; bytes=41073
+2026-07-26 18:59:28,125 INFO user=2 action=login entity=user:2 details=ip=192.168.1.119
+2026-07-26 18:59:36,291 INFO user=12 action=login_failed entity=user:12 details=username=register; ip=192.168.1.119
+2026-07-26 18:59:36,305 INFO request_id=47ebd5d2fed546ab method=POST path=/api/auth/login status=401 duration_ms=114 ip=192.168.1.119
+2026-07-26 18:59:41,997 INFO user=12 action=login_failed entity=user:12 details=username=register; ip=192.168.1.119
+2026-07-26 18:59:42,011 INFO request_id=9237e7f4e70fb91b method=POST path=/api/auth/login status=401 duration_ms=127 ip=192.168.1.119
+2026-07-26 18:59:47,253 INFO user=12 action=login entity=user:12 details=ip=192.168.1.119
+2026-07-26 18:59:55,063 INFO request_id=7086275e966ed355 method=GET path=/favicon.ico status=404 duration_ms=0 ip=192.168.1.119
+2026-07-26 21:08:57,610 INFO user=None action=automatic_integrity_check entity=system:None details={"ok": true, "quick_check": "ok", "foreign_key_errors": 0, "duration_ms": 7}
+2026-07-26 21:08:57,664 INFO user=None action=create_backup entity=system:None details=restaurant-pda-20260726-210857-624-automatic.zip; reason=automatic; bytes=22589
+2026-07-26 21:09:12,563 INFO request_id=47c5e57d056a75e3 method=GET path=/favicon.ico status=404 duration_ms=0 ip=192.168.1.119
+2026-07-26 21:09:17,392 INFO user=2 action=login entity=user:2 details=ip=192.168.1.119
+2026-07-26 21:09:30,250 INFO user=1 action=login_failed entity=user:1 details=username=admin; ip=192.168.1.119
+2026-07-26 21:09:30,264 INFO request_id=03e9208c2cdfabb0 method=POST path=/api/auth/login status=401 duration_ms=118 ip=192.168.1.119
+2026-07-26 21:09:34,992 INFO user=1 action=login entity=user:1 details=ip=192.168.1.119
+2026-07-26 21:09:48,697 INFO request_id=dadb3b5a5dc267a8 method=PATCH path=/api/order-items/2 status=422 duration_ms=4 ip=192.168.1.119
+2026-07-26 21:09:54,028 INFO user=1 action=pay_close entity=order:4 details=method=cash; total=1750; tip=0; change=0
+2026-07-26 21:09:56,830 INFO user=1 action=pay_close entity=order:1 details=method=cash; total=1000; tip=0; change=0
+2026-07-26 21:10:01,616 INFO user=1 action=pay_close entity=order:2 details=method=cash; total=1950; tip=0; change=0
+2026-07-26 21:10:05,167 INFO user=1 action=pay_close entity=order:5 details=method=cash; total=3750; tip=0; change=0
+2026-07-27 03:01:45,454 INFO user=None action=automatic_integrity_check entity=system:None details={"ok": true, "quick_check": "ok", "foreign_key_errors": 0, "duration_ms": 14}
+2026-07-27 03:01:45,532 INFO user=None action=create_backup entity=system:None details=restaurant-pda-20260727-030145-471-automatic.zip; reason=automatic; bytes=23438
+2026-07-27 18:34:46,032 INFO user=13 action=login entity=user:13 details=ip=192.168.1.33
+2026-07-27 18:35:36,647 INFO user=2 action=login entity=user:2 details=ip=192.168.1.33
+2026-07-27 18:37:10,608 INFO user=13 action=login entity=user:13 details=ip=192.168.1.119
+2026-07-27 18:38:46,107 INFO user=13 action=logout entity=user:13 details=ip=192.168.1.119
+2026-07-27 18:38:57,240 INFO user=1 action=login_failed entity=user:1 details=username=admin; ip=192.168.1.119
+2026-07-27 18:38:57,247 INFO request_id=47636fc2e06845b2 method=POST path=/api/auth/login status=401 duration_ms=95 ip=192.168.1.119
+2026-07-27 18:39:01,838 INFO user=1 action=login entity=user:1 details=ip=192.168.1.119
+2026-07-27 18:39:07,723 INFO user=1 action=logout entity=user:1 details=ip=192.168.1.119
+2026-07-27 18:41:12,806 INFO user=13 action=login_failed entity=user:13 details=username=MANOS; ip=192.168.1.119
+2026-07-27 18:41:12,814 INFO request_id=28d6e0b125af07ab method=POST path=/api/auth/login status=401 duration_ms=96 ip=192.168.1.119
+2026-07-27 18:41:21,060 INFO user=13 action=login entity=user:13 details=ip=192.168.1.119
+2026-07-27 18:41:22,797 INFO request_id=8a2fc33780361ad3 method=GET path=/api/manos/removal-report status=404 duration_ms=1 ip=192.168.1.119
+2026-07-27 18:41:23,652 INFO user=3 action=login entity=user:3 details=ip=testclient
+2026-07-27 18:41:23,886 INFO user=9 action=login entity=user:9 details=ip=testclient
+2026-07-27 18:41:24,121 INFO user=2 action=login entity=user:2 details=ip=testclient
+2026-07-27 18:41:24,360 INFO user=1 action=login entity=user:1 details=ip=testclient
+2026-07-27 18:41:24,469 INFO user=3 action=open_table entity=table:5 details=guests=2; order=1
+2026-07-27 18:41:24,484 INFO user=3 action=add_item entity=order:1 details=item=1; product=Espresso; qty=3
+2026-07-27 18:41:24,498 INFO user=3 action=add_item entity=order:1 details=item=2; product=Double Espresso; qty=1
+2026-07-27 18:41:24,511 INFO user=3 action=add_item entity=order:1 details=item=3; product=Cappuccino; qty=2
+2026-07-27 18:41:24,541 INFO user=3 action=remove_item entity=order:1 details=item=3; product=Cappuccino; quantity=2; reason=; approved_by=3
+2026-07-27 18:41:24,556 INFO request_id=9758d9715051c756 method=GET path=/api/manos/removal-report status=403 duration_ms=7 ip=testclient
+2026-07-27 18:41:24,564 INFO request_id=62b614470f90ed9c method=GET path=/api/manos/removal-report status=403 duration_ms=6 ip=testclient
+2026-07-27 18:41:24,595 INFO user=3 action=submit_order entity=order:1 details=items=2
+2026-07-27 18:41:24,626 INFO user=9 action=acknowledge_register_order entity=order:1 details=notification=order-submitted:genuine-new-order
+2026-07-27 18:41:24,667 INFO request_id=4a812f518823faac method=POST path=/api/manos/orders/1/remove-items status=403 duration_ms=6 ip=testclient
+2026-07-27 18:41:24,673 INFO request_id=222a4f8714fd7843 method=POST path=/api/manos/orders/1/remove-items status=403 duration_ms=5 ip=testclient
+2026-07-27 18:41:24,680 INFO request_id=5af462183eb6ee09 method=POST path=/api/manos/orders/1/remove-items status=403 duration_ms=5 ip=testclient
+2026-07-27 18:41:24,686 INFO request_id=f5056113342bd465 method=POST path=/api/manos/orders/1/remove-items status=422 duration_ms=5 ip=testclient
+2026-07-27 18:41:24,694 INFO user=2 action=manos_remove_items entity=order:1 details=account=MANOS; table=Τραπέζι 5; date_time=2026-07-27T15:41:24+00:00; action=Remove selected products; products=1x Espresso; reason=Customer cancellation; status=Products removed
+2026-07-27 18:41:24,754 INFO request_id=5f0fcb7fa0220e9e method=DELETE path=/api/order-items/2 status=403 duration_ms=8 ip=testclient
+2026-07-27 18:41:24,755 INFO request_id=c09d6a2b7b44a351 method=POST path=/api/tables/5/close-without-payment status=404 duration_ms=0 ip=testclient
+2026-07-27 18:41:29,016 INFO request_id=dc6b13869d76f47b method=GET path=/api/manos/removal-report status=404 duration_ms=0 ip=192.168.1.119
+2026-07-27 18:41:38,974 INFO request_id=4143363688015cb5 method=GET path=/api/manos/removal-report status=404 duration_ms=0 ip=192.168.1.119
+2026-07-27 18:41:42,055 INFO request_id=dd3552926d2c3509 method=GET path=/api/manos/removal-report status=404 duration_ms=0 ip=192.168.1.119
+2026-07-27 18:41:46,167 INFO request_id=55a34a796c408d01 method=GET path=/api/manos/removal-report status=404 duration_ms=0 ip=192.168.1.119

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#151412">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Register · Order Station</title>
+  <link rel="manifest" href="/static/register-manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/static/assets/brand/more-than-kiosk-logo.png">
+  <link rel="stylesheet" href="/static/css/app.css?v=1.12.0">
+</head>
+<body class="app-page register-page">
+  <div id="toast" class="toast"></div>
+  <header class="app-header">
+    <div class="brand-mini"><img src="/static/assets/brand/more-than-kiosk-logo.webp"><div><strong>Register · Orders</strong><small>{{ user.display_name }}</small></div></div>
+    <div class="header-actions"><span id="networkBadge" class="network online">● Live</span><button class="ghost" onclick="changeOwnPassword()">Κωδικός</button><button class="ghost" onclick="logout()">Έξοδος</button></div>
+  </header>
+  <aside id="registerOfflineBanner" class="register-offline-banner" hidden>Η σύνδεση με τον server διακόπηκε. Οι ενέργειες είναι προσωρινά απενεργοποιημένες.</aside>
+  <nav class="register-mode-tabs">
+    <button id="registerOrdersTab" class="active" onclick="showBarOrders()">Παραγγελίες <b id="orderTabBadge">0</b></button>
+    <button id="registerPaymentsTab" onclick="showRegisterPayments()">Πληρωμές <b id="paymentTabBadge">0</b></button>
+  </nav>
+  <section class="register-alert-toolbar" aria-label="Order notification controls">
+    <div><strong>New order alerts</strong><small id="registerAlertStatus">Sound enabled</small></div>
+    <button id="registerAlertToggle" type="button" onclick="toggleRegisterAlerts()">Disable sound</button>
+    <button type="button" onclick="testRegisterAlertSound()">Test Sound &amp; Notifications</button>
+    <label>Volume <input id="registerAlertVolume" type="range" min="0" max="100" step="5" value="90" oninput="setRegisterAlertVolume(this.value)"></label>
+    <label class="register-repeat-control"><input id="registerAlertRepeat" type="checkbox" onchange="setRegisterAlertRepeat(this.checked)"> Repeat until acknowledged</label>
+  </section>
+  <aside id="registerOrderAlert" class="register-order-alert" hidden>
+    <div><strong>NEW ORDER</strong><span id="registerOrderAlertCount"></span></div>
+    <div id="registerOrderAlertItems" class="register-order-alert-items"></div>
+  </aside>
+  <main class="register-main">
+    <section id="barOrdersView">
+      <div class="page-title"><div><span class="eyebrow">PREPARATION</span><h1>Incoming orders</h1></div><button class="ghost" onclick="refreshRegister()">↻ Refresh</button></div>
+      <div id="registerSummary" class="register-summary"></div>
+      <section id="registerOrders" class="register-orders"></section>
+    </section>
+    <section id="registerPaymentsView" hidden>
+      <div class="page-title"><div><span class="eyebrow">REGISTER</span><h1>Active tables & payments</h1></div><div class="inline-actions"><button class="ghost" onclick="showBarOrders()">← Bar orders</button><button class="ghost" onclick="refreshRegisterPayments()">↻ Refresh</button></div></div>
+      <div id="registerPaymentSummary" class="register-summary"></div>
+      <section id="registerPaymentOrders" class="register-payment-orders"></section>
+    </section>
+  </main>
+  <dialog id="registerPaymentDialog"><div class="dialog-card payment-dialog"><button class="dialog-close" onclick="registerPaymentDialog.close()">×</button><span class="eyebrow">REGISTER PAYMENT</span><h2 id="registerPaymentTitle">Select items</h2><div id="registerPaymentItems" class="payment-item-choices"></div><div class="payment-total"><span>Selected subtotal</span><strong id="registerPaymentTotal">€0.00</strong></div><div class="payment-method-grid"><button id="registerCashMethod" onclick="chooseRegisterMethod('cash')">Cash</button><button id="registerCardMethod" onclick="chooseRegisterMethod('card')">Card</button></div><div class="payment-fields"><label id="registerTenderedLabel">Cash received<input id="registerTendered" type="number" min="0" step="0.01" inputmode="decimal" oninput="updateRegisterPaymentPreview()"></label><label>Tip<input id="registerTip" type="number" min="0" step="0.01" inputmode="decimal" value="0"></label></div><div id="registerPaymentPreview" class="payment-preview"></div><button id="registerConfirmPayment" class="success xl" onclick="confirmRegisterPayment()">Confirm selected payment</button></div></dialog>
+  <script>window.CURRENT_USER={{ user|tojson }};window.SESSION_IDLE_MINUTES={{ idle_minutes }};</script>
+  <script src="/static/js/common.js?v=1.12.0"></script>
+  <script src="/static/js/register.js?v=1.12.0"></script>
+</body>
+</html>

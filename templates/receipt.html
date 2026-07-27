@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Απόδειξη {{ order.receipt_number }}</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="receipt-page">
+  <main class="receipt" id="receiptDocument">
+    <header class="receipt-header">
+      <img src="/static/assets/brand/more-than-kiosk-logo.webp" alt="{{ restaurant.name }}">
+      <h1>{{ restaurant.name }}</h1>
+      <p>{{ restaurant.address }}</p>
+      <p>Τηλ. {{ restaurant.phone }}</p>
+      {% if restaurant.vat_number %}<p>ΑΦΜ {{ restaurant.vat_number }}</p>{% endif %}
+    </header>
+
+    <div class="receipt-rule"></div>
+    <section class="receipt-meta">
+      <div><span>Απόδειξη</span><strong>{{ order.receipt_number }}</strong></div>
+      <div><span>Παραγγελία</span><strong>#{{ order.id }}</strong></div>
+      <div><span>Τραπέζι</span><strong>{{ order.table_name }}</strong></div>
+      <div><span>Σερβιτόρος</span><strong>{{ order.waiter_name }}</strong></div>
+      <div><span>Έναρξη</span><strong>{{ order.opened_at }}</strong></div>
+      <div><span>Έκδοση</span><strong>{{ order.receipt_issued_at }}</strong></div>
+    </section>
+
+    <div class="receipt-rule"></div>
+    <div class="receipt-columns receipt-columns-head"><span>Περιγραφή</span><span>Ποσ.</span><span>Τιμή</span><span>Σύνολο</span></div>
+    <section class="receipt-items">
+      {% for item in order["items"] if item.status != 'cancelled' %}
+      <article class="receipt-product">
+        <div class="receipt-columns">
+          <span>{% if item.seat_number %}Seat {{ item.seat_number }} · {% endif %}{{ item.product_name }}</span>
+          <span>{{ item.quantity }}</span>
+          <span>{{ money(item.unit_price_cents) }}</span>
+          <strong>{{ money(item.unit_price_cents * item.quantity) }}</strong>
+        </div>
+        {% if item.modifiers %}
+        <small>+ {% for modifier in item.modifiers %}{{ modifier.option_name }}{% if modifier.price_cents %} ({{ money(modifier.price_cents) }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</small>
+        {% endif %}
+        {% if item.notes %}<small>Σημείωση: {{ item.notes }}</small>{% endif %}
+      </article>
+      {% else %}
+      <p>Δεν υπάρχουν προϊόντα.</p>
+      {% endfor %}
+    </section>
+
+    <div class="receipt-rule"></div>
+    <section class="receipt-totals">
+      <div><span>Υποσύνολο</span><strong>{{ money(order.totals.subtotal_cents) }}</strong></div>
+      {% if order.totals.discount_cents %}<div><span>Έκπτωση</span><strong>-{{ money(order.totals.discount_cents) }}</strong></div>{% endif %}
+      <div class="receipt-grand-total"><span>ΣΥΝΟΛΟ</span><strong>{{ money(order.totals.total_cents) }}</strong></div>
+      <div><span>Πληρωμένο</span><strong>{{ money(order.totals.paid_cents) }}</strong></div>
+      {% if order.totals.balance_cents %}<div><span>Υπόλοιπο</span><strong>{{ money(order.totals.balance_cents) }}</strong></div>{% endif %}
+    </section>
+
+    {% if order["payments"]|rejectattr('voided')|list %}
+    <div class="receipt-rule"></div>
+    <section class="receipt-payments">
+      <strong>Πληρωμές</strong>
+      {% for payment in order["payments"] if not payment.voided %}
+      <div><span>{{ 'Μετρητά' if payment.method == 'cash' else 'Κάρτα' if payment.method == 'card' else payment.method }}</span><strong>{{ money(payment.amount_cents) }}</strong></div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    <div class="receipt-rule"></div>
+    <footer class="receipt-footer">
+      <strong>{{ restaurant.footer }}</strong>
+      <p>Απόδειξη παραγγελίας εστίασης</p>
+      <small>Το παρόν είναι εκτυπώσιμο παραστατικό του τοπικού PDA και όχι πιστοποιημένη φορολογική απόδειξη ΑΑΔΕ.</small>
+    </footer>
+  </main>
+
+  <div class="receipt-toolbar">
+    <button class="primary" onclick="window.print()">🖨 Εκτύπωση</button>
+    <button onclick="window.print()">PDF</button>
+    <button onclick="window.close()">Κλείσιμο</button>
+  </div>
+
+  {% if auto_print %}<script>window.addEventListener('load',()=>setTimeout(()=>window.print(),250));</script>{% endif %}
+</body>
+</html>

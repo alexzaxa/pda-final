@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#151412">
+  <title>More Than a Kiosk · Restaurant Control</title>
+  <link rel="stylesheet" href="/static/css/app.css?v=1.12.0">
+  <link rel="stylesheet" href="/static/css/admin-desktop.css?v=1.12.2">
+</head>
+<body class="app-page admin-page desktop-admin">
+  <div id="toast" class="toast"></div>
+
+  <header class="desktop-topbar">
+    <div class="desktop-topbar__identity">
+      <img src="/static/assets/brand/more-than-kiosk-logo.webp" alt="More Than a Kiosk">
+      <div>
+        <span>MORE THAN A KIOSK</span>
+        <strong>Restaurant Control Center</strong>
+      </div>
+    </div>
+
+    <div class="desktop-topbar__center">
+      <span class="desktop-mode-badge">MAIN COMPUTER</span>
+      <div class="desktop-clock" id="desktopClock">--:--</div>
+    </div>
+
+    <div class="desktop-topbar__actions">
+      <div class="admin-user-chip">
+        <span class="admin-user-chip__avatar">{{ user.display_name[:1]|upper }}</span>
+        <div><strong>{{ user.display_name }}</strong><small>Administrator</small></div>
+      </div>
+      <span id="networkBadge" class="network online">● Live</span>
+      <a class="ghost button-link" href="/waiter">Waiter PDA</a>
+      <button class="ghost" onclick="logout()">Έξοδος</button>
+    </div>
+  </header>
+
+  <div class="desktop-admin-shell">
+    <aside class="admin-nav desktop-sidebar">
+      <div class="desktop-sidebar__label">CONTROL PANEL</div>
+      <button class="active" data-admin-view="dashboard"><span class="nav-icon">▦</span><span>Dashboard</span></button>
+      <button data-admin-view="orders"><span class="nav-icon">☷</span><span>Παραγγελίες</span></button>
+      <button data-admin-view="menu"><span class="nav-icon">☕</span><span>Διαχείριση Menu</span></button>
+      <button data-admin-view="staff"><span class="nav-icon">♟</span><span>Waiters & Users</span></button>
+      <button data-admin-view="reports"><span class="nav-icon">€</span><span>Reports</span></button>
+      <button data-admin-view="history"><span class="nav-icon">↺</span><span>Ιστορικό</span></button>
+      <button data-admin-view="printer"><span class="nav-icon">▣</span><span>Printer</span></button>
+      <button data-admin-view="maintenance"><span class="nav-icon">⚙</span><span>Security & Maintenance</span></button>
+
+      <div class="desktop-sidebar__footer">
+        <span>Local restaurant system</span>
+        <small>Works without internet</small>
+      </div>
+    </aside>
+
+    <main class="admin-main desktop-workspace">
+      <section id="dashboard" class="admin-section active">
+        <div class="desktop-page-heading">
+          <div>
+            <span class="eyebrow">LIVE FLOOR OVERVIEW</span>
+            <h1>Κατάσταση σάλας</h1>
+            <p>Ζωντανή εικόνα όλων των τραπεζιών και των ενεργών λογαριασμών.</p>
+          </div>
+          <div class="desktop-heading-actions">
+            <span class="last-update" id="lastUpdateText">Live synchronization enabled</span>
+            <button class="primary" onclick="refreshAdmin()">↻ Ανανέωση</button>
+          </div>
+        </div>
+
+        <div id="adminStats" class="stats-grid desktop-stats"></div>
+
+        <div class="desktop-panel-heading">
+          <div><h2>Floor / Tables</h2><small>Click a table to open or manage its order.</small></div>
+          <div class="desktop-status-legend" aria-label="Table status legend">
+            <span class="available"><i></i>Ελεύθερο</span>
+            <span class="occupied"><i></i>Ανοιχτό</span>
+            <span class="order_pending"><i></i>Νέα παραγγελία</span>
+            <span class="preparing"><i></i>Ετοιμάζεται</span>
+            <span class="ready"><i></i>Έτοιμο</span>
+            <span class="waiting_payment"><i></i>Πληρωμή</span>
+            <span class="closed"><i></i>Κλειστό</span>
+          </div>
+        </div>
+        <div id="adminTableGrid" class="table-grid admin-tables desktop-table-floor"></div>
+      </section>
+
+      <section id="orders" class="admin-section">
+        <div class="desktop-page-heading">
+          <div><span class="eyebrow">KITCHEN / BAR WORKFLOW</span><h1>Ενεργές παραγγελίες</h1><p>Αποδοχή, προετοιμασία και ολοκλήρωση items σε πραγματικό χρόνο.</p></div>
+          <button class="primary" onclick="refreshAdmin()">↻ Ανανέωση</button>
+        </div>
+        <div id="orderQueue" class="order-queue desktop-order-queue"></div>
+      </section>
+
+      <section id="menu" class="admin-section">
+        <div class="desktop-page-heading">
+          <div><span class="eyebrow">PRODUCT CATALOG</span><h1>Διαχείριση Menu</h1><p>Τιμές, διαθεσιμότητα, φωτογραφίες, επιλογές και extras.</p></div>
+          <div class="inline-actions"><button class="ghost" onclick="openNewCategory()">+ Κατηγορία</button><button class="primary" onclick="openNewProduct()">+ Προϊόν</button></div>
+        </div>
+        <div class="desktop-toolbar"><input id="adminMenuSearch" class="wide-search" placeholder="Αναζήτηση προϊόντος, κατηγορίας ή τιμής"></div>
+        <div id="menuManagement" class="management-list desktop-management-list"></div>
+      </section>
+
+      <section id="staff" class="admin-section">
+        <div class="desktop-page-heading">
+          <div><span class="eyebrow">STAFF ACCESS</span><h1>Waiters & Users</h1><p>Διαχείριση χρηστών, ρόλων και πρόσβασης στο σύστημα.</p></div>
+          <button class="primary" onclick="openNewUser()">+ Νέος χρήστης</button>
+        </div>
+        <div id="staffList" class="management-list desktop-management-list"></div>
+      </section>
+
+      <section id="reports" class="admin-section">
+        <div class="desktop-page-heading">
+          <div><span class="eyebrow">CURRENT PERFORMANCE</span><h1>Πωλήσεις & Αναφορές</h1><p>Ημερήσιος και εβδομαδιαίος τζίρος, πληρωμές και σημαντικές ενέργειες.</p></div>
+          <div class="inline-actions">
+            <button class="ghost" onclick="window.print()">Print report</button>
+            <a class="primary button-link" href="/api/admin/exports/orders.xlsx">⬇ Export all orders to Excel</a>
+          </div>
+        </div>
+        <div class="panel report-range-toolbar">
+          <label>Από<input id="reportStartDate" type="date"></label>
+          <label>Έως<input id="reportEndDate" type="date"></label>
+          <button class="primary" onclick="loadCustomReport()">Προβολή περιόδου</button>
+        </div>
+        <div id="customReportResults" class="custom-report-results"></div>
+        {% if user.username|lower == 'manos' %}
+        <section class="panel manos-deletion-report">
+          <div class="maintenance-heading">
+            <div><span class="eyebrow">MANOS CONTROL</span><h2>Διαγραφές προϊόντων ανά σερβιτόρο</h2><p>Ποιος είχε το τραπέζι, τι διαγράφηκε, από ποιο τραπέζι και πότε.</p></div>
+            <button class="ghost" onclick="loadManosDeletionReport()">↻ Ανανέωση</button>
+          </div>
+          <div class="manos-deletion-filters">
+            <label>Σερβιτόρος<select id="manosDeletionWaiter" onchange="renderManosDeletionReport()"><option value="">Όλοι οι σερβιτόροι</option></select></label>
+            <label>Από<input id="manosDeletionStart" type="date" onchange="renderManosDeletionReport()"></label>
+            <label>Έως<input id="manosDeletionEnd" type="date" onchange="renderManosDeletionReport()"></label>
+          </div>
+          <div id="manosWaiterDeletionSummary" class="manos-waiter-deletion-summary"></div>
+          <div id="manosDeletionRows" class="manos-deletion-rows"></div>
+        </section>
+        {% endif %}
+        <div id="reportCards" class="stats-grid desktop-stats"></div>
+        <div class="desktop-report-grid">
+          <div id="paymentBreakdown" class="panel desktop-report-panel"></div>
+          <div id="auditList" class="panel desktop-report-panel"></div>
+        </div>
+      </section>
+
+      <section id="printer" class="admin-section">
+        <div class="desktop-page-heading">
+          <div><span class="eyebrow">THERMAL PRINTING</span><h1>PDA Printer</h1><p>Select any USB, network, or shared printer already installed in Windows.</p></div>
+          <button class="ghost" onclick="loadPrinterSettings()">↻ Refresh printers</button>
+        </div>
+        <div class="panel printer-settings-panel">
+          <div><h2>Order ticket printer</h2><p>Newly submitted order items print automatically. Payment receipts are never printed by the PDA. Virtual PDF printers cannot receive thermal RAW tickets.</p></div>
+          <label>Windows printer<select id="adminPrinterSelect"><option value="">Loading printers…</option></select></label>
+          <div id="adminPrinterStatus" class="printer-status muted"></div>
+          <div class="inline-actions"><button class="primary" onclick="saveAdminPrinter()">Save printer</button><button class="ghost" onclick="testAdminPrinter()">Print test ticket</button><button class="ghost" onclick="downloadPdfPrinterTest()">Download PDF test</button></div>
+        </div>
+      </section>
+
+
+      <section id="maintenance" class="admin-section">
+        <div class="desktop-page-heading">
+          <div><span class="eyebrow">SERVER PROTECTION</span><h1>Security & Maintenance</h1><p>Health checks, sessions, automatic backups, restore and HTTPS status.</p></div>
+          <div class="inline-actions"><button class="ghost" onclick="runIntegrityCheck()">Database check</button><button class="primary" onclick="createSystemBackup()">Create backup now</button></div>
+        </div>
+        <div id="healthCards" class="stats-grid desktop-stats"></div>
+        <div class="maintenance-grid">
+          <div id="healthSummary" class="panel maintenance-panel"></div>
+          <div id="securityWarnings" class="panel maintenance-panel"></div>
+        </div>
+        <div class="panel maintenance-panel backup-panel">
+          <div class="maintenance-heading"><div><h2>Backups & Restore</h2><p>Automatic daily ZIP backups are retained locally. Restore requires the administrator password.</p></div><button class="ghost" onclick="revokeOtherSessions()">Log out other devices</button></div>
+          <div id="backupList" class="backup-list"></div>
+        </div>
+        <div class="panel maintenance-panel support-export-panel">
+          <div class="maintenance-heading">
+            <div><h2>Support diagnostics</h2><p>Download one readable TXT report containing system health, database checks, maintenance history, login attempts, the audit trail, and every available rotating application log. Passwords and secret keys are excluded.</p></div>
+            <a class="primary button-link" href="/api/admin/system/logs.txt">⬇ Export all logs (.txt)</a>
+          </div>
+          <p class="maintenance-note">When something breaks, send this file to technical support and mention approximately what time the problem occurred.</p>
+        </div>
+        <div class="panel maintenance-panel">
+          <div class="maintenance-heading"><div><h2>Account security</h2><p>Change the password for the currently signed-in administrator.</p></div><button class="primary" onclick="changeOwnPassword()">Change my password</button></div>
+        </div>
+      </section>
+      <section id="history" class="admin-section">
+        <div class="desktop-page-heading">
+          <div><span class="eyebrow">ORDER ARCHIVE</span><h1>Κλειστές παραγγελίες</h1><p>Προηγούμενοι λογαριασμοί, αποδείξεις και επαναφορά παραγγελιών.</p></div>
+          <a class="primary button-link" href="/api/admin/exports/orders.xlsx">⬇ Excel όλων των παραγγελιών</a>
+        </div>
+        <div id="closedOrders" class="management-list desktop-management-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="adminOrderDialog" class="desktop-dialog">
+    <div class="dialog-card admin-order-dialog desktop-order-dialog">
+      <button class="dialog-close" onclick="adminOrderDialog.close()">×</button>
+      <div id="adminOrderDetail"></div>
+    </div>
+  </dialog>
+
+  <dialog id="adminFormDialog" class="desktop-dialog desktop-form-dialog">
+    <div class="dialog-card desktop-form-card">
+      <button class="dialog-close" onclick="adminFormDialog.close()">×</button>
+      <div id="adminFormBody"></div>
+    </div>
+  </dialog>
+
+  <script>window.CURRENT_USER={{ user|tojson }};window.SESSION_IDLE_MINUTES={{ idle_minutes }};</script>
+  <script src="/static/js/common.js?v=1.12.2"></script>
+  <script src="/static/js/admin.js?v=1.12.2"></script>
+  <script>
+    function updateDesktopClock() {
+      const now = new Date();
+      const clock = document.getElementById('desktopClock');
+      if (clock) clock.textContent = now.toLocaleString('el-GR', {weekday:'short', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit'});
+    }
+    updateDesktopClock();
+    setInterval(updateDesktopClock, 1000);
+  </script>
+</body>
+</html>

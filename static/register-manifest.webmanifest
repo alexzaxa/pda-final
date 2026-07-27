@@ -1,0 +1,17 @@
+{
+  "name": "More Than a Kiosk Register",
+  "short_name": "Register",
+  "start_url": "/register",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5efe4",
+  "theme_color": "#151412",
+  "icons": [
+    {
+      "src": "/static/assets/brand/more-than-kiosk-logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

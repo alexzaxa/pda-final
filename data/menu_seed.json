@@ -1,0 +1,1265 @@
+[
+  {
+    "section": "Καφέδες",
+    "slug": "coffee",
+    "order": 1,
+    "image": "/static/assets/menu/coffee.webp",
+    "groups": [
+      {
+        "name": "Ζεστοί Καφέδες",
+        "order": 1,
+        "products": [
+          {
+            "name": "Espresso",
+            "price_cents": 250,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Double Espresso",
+            "price_cents": 300,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Cappuccino",
+            "price_cents": 250,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Double Cappuccino",
+            "price_cents": 350,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Ελληνικός μονός",
+            "price_cents": 250,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Ελληνικός διπλός",
+            "price_cents": 300,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Nescafé",
+            "price_cents": 250,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Καφές φίλτρου",
+            "price_cents": 300,
+            "description": "",
+            "modifiers": []
+          }
+        ],
+        "notes": []
+      },
+      {
+        "name": "Κρύοι Καφέδες",
+        "order": 2,
+        "products": [
+          {
+            "name": "Freddo Espresso",
+            "price_cents": 350,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Freddo Cappuccino",
+            "price_cents": 350,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Nescafé Frappé",
+            "price_cents": 300,
+            "description": "",
+            "modifiers": []
+          }
+        ],
+        "notes": [
+          "Extra γεύση; Ρώτησέ μας για διαθέσιμα σιρόπια και επιλογές."
+        ]
+      }
+    ]
+  },
+  {
+    "section": "Ροφήματα",
+    "slug": "beverages",
+    "order": 2,
+    "image": "/static/assets/menu/beverages.webp",
+    "groups": [
+      {
+        "name": "Σοκολάτα & Τσάι",
+        "order": 1,
+        "products": [
+          {
+            "name": "Σοκολάτα",
+            "price_cents": 350,
+            "description": "",
+            "modifiers": [
+              {
+                "name": "Σιρόπι",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Καραμέλα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Φουντούκι",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Σοκολάτα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Βανίλια",
+                    "price_cents": 50
+                  }
+                ]
+              },
+              {
+                "name": "Extra",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Σαντιγί",
+                    "price_cents": 50
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Σοκολάτα με γεύσεις",
+            "price_cents": 400,
+            "description": "Επιλογή από 19 αρωματικές σοκολάτες.",
+            "modifiers": [
+              {
+                "name": "Σιρόπι",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Καραμέλα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Φουντούκι",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Σοκολάτα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Βανίλια",
+                    "price_cents": 50
+                  }
+                ]
+              },
+              {
+                "name": "Extra",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Σαντιγί",
+                    "price_cents": 50
+                  }
+                ]
+              },
+              {
+                "name": "Γεύση",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Καταχώριση γεύσης στις σημειώσεις",
+                    "price_cents": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Τσάι",
+            "price_cents": 250,
+            "description": "",
+            "modifiers": [
+              {
+                "name": "Σιρόπι",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Καραμέλα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Φουντούκι",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Σοκολάτα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Βανίλια",
+                    "price_cents": 50
+                  }
+                ]
+              },
+              {
+                "name": "Extra",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Σαντιγί",
+                    "price_cents": 50
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Τσάι με μέλι",
+            "price_cents": 300,
+            "description": "",
+            "modifiers": [
+              {
+                "name": "Σιρόπι",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Καραμέλα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Φουντούκι",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Σοκολάτα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Βανίλια",
+                    "price_cents": 50
+                  }
+                ]
+              },
+              {
+                "name": "Extra",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Σαντιγί",
+                    "price_cents": 50
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "notes": []
+      },
+      {
+        "name": "Κρύα Ροφήματα",
+        "order": 2,
+        "products": [
+          {
+            "name": "Σοκολάτα",
+            "price_cents": 350,
+            "description": "",
+            "modifiers": [
+              {
+                "name": "Σιρόπι",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Καραμέλα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Φουντούκι",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Σοκολάτα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Βανίλια",
+                    "price_cents": 50
+                  }
+                ]
+              },
+              {
+                "name": "Extra",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Σαντιγί",
+                    "price_cents": 50
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Σοκολάτα με γεύσεις",
+            "price_cents": 400,
+            "description": "Επιλογή από 19 αρωματικές σοκολάτες.",
+            "modifiers": [
+              {
+                "name": "Σιρόπι",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Καραμέλα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Φουντούκι",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Σοκολάτα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Βανίλια",
+                    "price_cents": 50
+                  }
+                ]
+              },
+              {
+                "name": "Extra",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Σαντιγί",
+                    "price_cents": 50
+                  }
+                ]
+              },
+              {
+                "name": "Γεύση",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Καταχώριση γεύσης στις σημειώσεις",
+                    "price_cents": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Freddoccino",
+            "price_cents": 400,
+            "description": "",
+            "modifiers": [
+              {
+                "name": "Σιρόπι",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Καραμέλα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Φουντούκι",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Σοκολάτα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Βανίλια",
+                    "price_cents": 50
+                  }
+                ]
+              },
+              {
+                "name": "Extra",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Σαντιγί",
+                    "price_cents": 50
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Milkshake",
+            "price_cents": 400,
+            "description": "Επιλογή από διαθέσιμες γεύσεις.",
+            "modifiers": [
+              {
+                "name": "Σιρόπι",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Καραμέλα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Φουντούκι",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Σοκολάτα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Βανίλια",
+                    "price_cents": 50
+                  }
+                ]
+              },
+              {
+                "name": "Extra",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Σαντιγί",
+                    "price_cents": 50
+                  }
+                ]
+              },
+              {
+                "name": "Γεύση",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Καταχώριση γεύσης στις σημειώσεις",
+                    "price_cents": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Γρανίτες",
+            "price_cents": 350,
+            "description": "Επιλογή από διαθέσιμες γεύσεις.",
+            "modifiers": [
+              {
+                "name": "Σιρόπι",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Καραμέλα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Φουντούκι",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Σοκολάτα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Βανίλια",
+                    "price_cents": 50
+                  }
+                ]
+              },
+              {
+                "name": "Extra",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Σαντιγί",
+                    "price_cents": 50
+                  }
+                ]
+              },
+              {
+                "name": "Γεύση",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Καταχώριση γεύσης στις σημειώσεις",
+                    "price_cents": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Φυσικός χυμός πορτοκάλι",
+            "price_cents": 400,
+            "description": "",
+            "modifiers": [
+              {
+                "name": "Σιρόπι",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Καραμέλα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Φουντούκι",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Σοκολάτα",
+                    "price_cents": 50
+                  },
+                  {
+                    "name": "Βανίλια",
+                    "price_cents": 50
+                  }
+                ]
+              },
+              {
+                "name": "Extra",
+                "required": false,
+                "min_select": 0,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Σαντιγί",
+                    "price_cents": 50
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "notes": []
+      },
+      {
+        "name": "Σπιτικές Λεμονάδες",
+        "order": 3,
+        "products": [
+          {
+            "name": "Σπιτική λεμονάδα",
+            "price_cents": 350,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Λεμονάδα + Τζίντζερ",
+            "price_cents": 350,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Σπιτική βυσσινάδα",
+            "price_cents": 350,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Ροζ λεμονάδα",
+            "price_cents": 350,
+            "description": "",
+            "modifiers": []
+          }
+        ],
+        "notes": [
+          "Κάν' το sparkling Συνόδευσέ το με Schweppes +0,50€."
+        ]
+      }
+    ]
+  },
+  {
+    "section": "Cocktails",
+    "slug": "cocktails",
+    "order": 3,
+    "image": "/static/assets/menu/cocktails.webp",
+    "groups": [
+      {
+        "name": "Classic Cocktails",
+        "order": 1,
+        "products": [
+          {
+            "name": "Mojito",
+            "price_cents": 800,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Margarita",
+            "price_cents": 800,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Strawberry Daiquiri",
+            "price_cents": 800,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Zombie",
+            "price_cents": 1000,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Porn Star",
+            "price_cents": 800,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Aperol Spritz",
+            "price_cents": 800,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Paloma",
+            "price_cents": 800,
+            "description": "",
+            "modifiers": []
+          }
+        ],
+        "notes": []
+      },
+      {
+        "name": "Mocktails",
+        "order": 2,
+        "products": [
+          {
+            "name": "Strawberry Fields",
+            "price_cents": 500,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Passionate",
+            "price_cents": 500,
+            "description": "",
+            "modifiers": []
+          }
+        ],
+        "notes": [
+          "Alcohol-free Δροσερές επιλογές με όλη τη γεύση και χωρίς αλκοόλ."
+        ]
+      },
+      {
+        "name": "Signature Cocktails",
+        "order": 3,
+        "products": [
+          {
+            "name": "Chalkoutsi Sunset",
+            "price_cents": 1000,
+            "description": "Gin, μαστίχα, πουρές μανταρίνι, βανίλια, lime και πιπέρι.",
+            "modifiers": []
+          },
+          {
+            "name": "Mastic Spritz",
+            "price_cents": 900,
+            "description": "Μαστίχα, Aperol, μοσχολέμονο και Schweppes Pink Grapefruit.",
+            "modifiers": []
+          },
+          {
+            "name": "Helen",
+            "price_cents": 900,
+            "description": "Gin, πουρές μανταρίνι, σιρόπι ζάχαρης, lime και αγγούρι.",
+            "modifiers": []
+          },
+          {
+            "name": "Ooh Lucky Lucky",
+            "price_cents": 900,
+            "description": "Vodka, gin, lime, orange liqueur και πουρές passion fruit.",
+            "modifiers": []
+          }
+        ],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "section": "Μπύρες & Αναψυκτικά",
+    "slug": "refreshments",
+    "order": 4,
+    "image": "/static/assets/menu/refreshments.webp",
+    "groups": [
+      {
+        "name": "Μπύρες",
+        "order": 1,
+        "products": [
+          {
+            "name": "Amstel 500ml",
+            "price_cents": 300,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Heineken 500ml",
+            "price_cents": 350,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Άλφα 500ml",
+            "price_cents": 300,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Μάμος 500ml",
+            "price_cents": 350,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Kaiser 500ml",
+            "price_cents": 350,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Fischer 500ml",
+            "price_cents": 350,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Νύμφη",
+            "price_cents": 350,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Corona / Sol",
+            "price_cents": 400,
+            "description": "",
+            "modifiers": [
+              {
+                "name": "Επιλογή",
+                "required": true,
+                "min_select": 1,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Corona",
+                    "price_cents": 0
+                  },
+                  {
+                    "name": "Sol",
+                    "price_cents": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Άλφα ποτήρι",
+            "price_cents": 300,
+            "description": "",
+            "modifiers": []
+          }
+        ],
+        "notes": []
+      },
+      {
+        "name": "RTDs & Cider",
+        "order": 2,
+        "products": [
+          {
+            "name": "Bacardi Breezer",
+            "price_cents": 450,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Gordon Space",
+            "price_cents": 450,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Μηλοκλέφτης 330ml",
+            "price_cents": 400,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Red Bull 250ml",
+            "price_cents": 250,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Hell 250ml",
+            "price_cents": 200,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Monster 500ml",
+            "price_cents": 300,
+            "description": "",
+            "modifiers": []
+          }
+        ],
+        "notes": []
+      },
+      {
+        "name": "Αναψυκτικά",
+        "order": 3,
+        "products": [
+          {
+            "name": "Coca-Cola / Light / Zero",
+            "price_cents": 250,
+            "description": "",
+            "modifiers": [
+              {
+                "name": "Επιλογή",
+                "required": true,
+                "min_select": 1,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Coca-Cola",
+                    "price_cents": 0
+                  },
+                  {
+                    "name": "Coca-Cola Light",
+                    "price_cents": 0
+                  },
+                  {
+                    "name": "Coca-Cola Zero",
+                    "price_cents": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Fanta / Sprite 330ml",
+            "price_cents": 250,
+            "description": "",
+            "modifiers": [
+              {
+                "name": "Επιλογή",
+                "required": true,
+                "min_select": 1,
+                "max_select": 1,
+                "options": [
+                  {
+                    "name": "Fanta 330ml",
+                    "price_cents": 0
+                  },
+                  {
+                    "name": "Sprite 330ml",
+                    "price_cents": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Ice Tea Arizona",
+            "price_cents": 350,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Schweppes",
+            "price_cents": 250,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Ζαγόρι 500ml",
+            "price_cents": 50,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Ζαγόρι 1,5L",
+            "price_cents": 150,
+            "description": "",
+            "modifiers": []
+          }
+        ],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "section": "Drinks & Spirits",
+    "slug": "spirits",
+    "order": 5,
+    "image": "/static/assets/menu/spirits.webp",
+    "groups": [
+      {
+        "name": "Rum",
+        "order": 1,
+        "products": [
+          {
+            "name": "Bacardi",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Havana Añejo 3 Años",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Malibu",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Captain Morgan",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Havana Añejo Reserva",
+            "price_cents": 700,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Diplomático Reserva Exclusiva",
+            "price_cents": 900,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Pampero Aniversario",
+            "price_cents": 900,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Matusalem Gran Reserva",
+            "price_cents": 1100,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Zacapa 23",
+            "price_cents": 1100,
+            "description": "",
+            "modifiers": []
+          }
+        ],
+        "notes": []
+      },
+      {
+        "name": "Vodka",
+        "order": 2,
+        "products": [
+          {
+            "name": "Eristoff",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Ursus",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Stolichnaya",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Absolut",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Cîroc",
+            "price_cents": 1000,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Grey Goose",
+            "price_cents": 1000,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Belvedere",
+            "price_cents": 1000,
+            "description": "",
+            "modifiers": []
+          }
+        ],
+        "notes": []
+      },
+      {
+        "name": "Gin & Brandy",
+        "order": 3,
+        "products": [
+          {
+            "name": "Beefeater",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Gordon's",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Bombay",
+            "price_cents": 700,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Tanqueray",
+            "price_cents": 700,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Gin Mare",
+            "price_cents": 1000,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Metaxa 5*",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          }
+        ],
+        "notes": []
+      },
+      {
+        "name": "Tequila",
+        "order": 4,
+        "products": [
+          {
+            "name": "Olmeca Chocolate",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "José Cuervo Blanco",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "José Cuervo Reposado",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Patrón Silver",
+            "price_cents": 1000,
+            "description": "",
+            "modifiers": []
+          }
+        ],
+        "notes": []
+      },
+      {
+        "name": "Liqueurs",
+        "order": 5,
+        "products": [
+          {
+            "name": "Sambuca Ramazzotti λευκή",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Disaronno Amaretto",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Frangelico",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Martini Bianco",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Campari",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Mastiha Skinos",
+            "price_cents": 700,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Aperol",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Sambuca Ramazzotti μαύρη",
+            "price_cents": 700,
+            "description": "",
+            "modifiers": []
+          }
+        ],
+        "notes": []
+      },
+      {
+        "name": "Whisk(e)y",
+        "order": 6,
+        "products": [
+          {
+            "name": "Famous",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Johnnie Red",
+            "price_cents": 600,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Haig",
+            "price_cents": 700,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Chivas",
+            "price_cents": 800,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Southern",
+            "price_cents": 700,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Jack Daniel's",
+            "price_cents": 700,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Johnnie Black",
+            "price_cents": 1000,
+            "description": "",
+            "modifiers": []
+          },
+          {
+            "name": "Oban 14*",
+            "price_cents": 1200,
+            "description": "",
+            "modifiers": []
+          }
+        ],
+        "notes": []
+      },
+      {
+        "name": "Bottle Service",
+        "order": 999,
+        "notes": [],
+        "products": [
+          {
+            "name": "Φιάλη απλή",
+            "price_cents": 6000,
+            "description": "Bottle Service",
+            "modifiers": []
+          },
+          {
+            "name": "Φιάλη Special",
+            "price_cents": 8000,
+            "description": "Premium Selection",
+            "modifiers": []
+          }
+        ]
+      }
+    ]
+  }
+]

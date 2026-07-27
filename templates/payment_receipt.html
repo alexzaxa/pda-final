@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ payment.receipt_number }} · Payment receipt</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="receipt-page">
+  <article class="receipt">
+    <header class="receipt-header">
+      <h1>{{ restaurant.name }}</h1>
+      {% if restaurant.address %}<p>{{ restaurant.address }}</p>{% endif %}
+      {% if restaurant.phone %}<p>{{ restaurant.phone }}</p>{% endif %}
+      <p><strong>PAYMENT RECEIPT</strong></p>
+      {% if payment.voided %}<p class="receipt-voided"><strong>CORRECTED / VOID</strong></p>{% endif %}
+    </header>
+    <div class="receipt-rule"></div>
+    <section class="receipt-meta">
+      <div><span>Receipt</span><strong>{{ payment.receipt_number }}</strong></div>
+      <div><span>Payment</span><strong>#{{ payment.id }}</strong></div>
+      <div><span>Order</span><strong>#{{ payment.order_id }}</strong></div>
+      <div><span>Table</span><strong>{{ payment.table_name }}</strong></div>
+      <div><span>Waiter</span><strong>{{ payment.waiter_name }}</strong></div>
+      <div><span>Collected by</span><strong>{{ payment.collected_by_name }}</strong></div>
+      <div><span>Time</span><strong>{{ payment.created_at }}</strong></div>
+      <div><span>Method</span><strong>{{ 'Cash' if payment.method == 'cash' else 'Card' if payment.method == 'card' else payment.method|title }}</strong></div>
+    </section>
+    <div class="receipt-rule"></div>
+    <div class="receipt-columns receipt-columns-head"><span>Item</span><span>Qty</span><span>Unit</span><span>Total</span></div>
+    {% for item in payment['items'] %}
+    <div class="receipt-columns receipt-product">
+      <span>{% if item.seat_number %}Seat {{ item.seat_number }} · {% endif %}{{ item.product_name }}{% if item.notes %}<small>{{ item.notes }}</small>{% endif %}</span>
+      <span>{{ item.quantity }}</span><span>{{ money(item.unit_price_cents) }}</span><span>{{ money(item.amount_cents) }}</span>
+    </div>
+    {% else %}
+    <div class="receipt-product"><strong>{{ 'Split payment' if payment.payment_kind == 'split' else 'Bill payment' }}</strong></div>
+    {% endfor %}
+    <div class="receipt-rule"></div>
+    <section class="receipt-totals">
+      <div class="receipt-grand-total"><span>PAID</span><strong>{{ money(payment.amount_cents) }}</strong></div>
+      {% if payment.tip_cents %}<div><span>Tip</span><strong>{{ money(payment.tip_cents) }}</strong></div>{% endif %}
+      {% if payment.change_due_cents %}<div><span>Change</span><strong>{{ money(payment.change_due_cents) }}</strong></div>{% endif %}
+    </section>
+    <div class="receipt-rule"></div>
+    <footer class="receipt-footer"><strong>{{ restaurant.footer }}</strong><p>This receipt contains only this payment's items.</p></footer>
+  </article>
+  <div class="receipt-toolbar"><button onclick="history.back()">Back</button><button class="primary" onclick="print()">Print</button></div>
+  {% if auto_print %}<script>addEventListener('load',()=>setTimeout(()=>print(),250));</script>{% endif %}
+</body>
+</html>

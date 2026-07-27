@@ -1,0 +1,5 @@
+Local HTTPS certificate for More Than a Kiosk Restaurant PDA
+Created: 2026-07-19T21:48:41.548849+00:00
+Valid until: 2031-07-18T21:48:41.548849+00:00
+Addresses: localhost, restaurant-pda.local, 127.0.0.1, 192.168.1.119
+Install restaurant-pda-ca.cer as a trusted certificate on each device to remove the browser warning.
